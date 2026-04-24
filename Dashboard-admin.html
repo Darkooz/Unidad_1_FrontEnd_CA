@@ -116,11 +116,11 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>Carlos Albarado</strong></td>
-                        <td>carlos@user.cl</td>
-                        <td><span class="badge badge-user">Usuario</span></td>
-                        <td><span style="color: #2ecc71;">● Activo</span></td>
-                        <td><button style="color: var(--accent); background: none; border: none; cursor: pointer; font-weight: 600;">Editar</button></td>
+                <td><strong>Ana López</strong></td>
+                <td>user2@sportclub.cl</td>
+                <td><span class="badge badge-user">Usuario</span></td>
+                <td><span style="color: #2ecc71;">● Activo</span></td>
+                <td><button style="color: var(--accent); background: none; border: none; cursor: pointer; font-weight: 600;">Editar</button></td>
                     </tr>
                     <tr>
                         <td><strong>Roberto Silva</strong></td>
@@ -137,6 +137,33 @@
     <footer style="text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem;">
         © 2026 SportClub Chile — Sistema de Control Maestro.
     </footer>
-
+<button class="btn-header btn-logout" onclick="logout()">Cerrar Sesión</button>
 </body>
 </html>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Requerimiento 6: Obtener y mostrar el nombre del usuario logueado 
+        const userData = JSON.parse(localStorage.getItem("user"));
+
+        if (!userData) {
+            // Seguridad: Si no hay usuario en localStorage, vuelve al login
+            window.location.href = 'index.html';
+            return;
+        }
+
+        // Buscar elementos de nombre en los distintos dashboards y actualizarlos
+        const nameElements = document.querySelectorAll('.profile-name, .welcome-bar h2 span, .profile-name-header');
+        nameElements.forEach(el => {
+            el.textContent = userData.name;
+        });
+        
+        // Actualizar email si existe el elemento
+        const emailElement = document.querySelector('.profile-email');
+        if (emailElement) emailElement.textContent = userData.user;
+    });
+
+    function logout() {
+        localStorage.removeItem("user");
+        window.location.href = 'index.html';
+    }
+</script>

@@ -100,6 +100,7 @@
                             <th>Acción</th>
                         </tr>
                     </thead>
+                    <button class="btn-header btn-logout" onclick="logout()">Cerrar Sesión</button>
                     <tbody>
                         <tr><td><strong>Carlos Albarado</strong></td><td>Ayer</td><td>95%</td><td><button class="btn-sm" style="background:var(--accent)">Ver Ficha</button></td></tr>
                         <tr><td><strong>Ana López</strong></td><td>Hoy</td><td>88%</td><td><button class="btn-sm" style="background:var(--accent)">Ver Ficha</button></td></tr>
@@ -121,3 +122,30 @@
         </div>
     </div>
 </main>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Requerimiento 6: Obtener y mostrar el nombre del usuario logueado 
+        const userData = JSON.parse(localStorage.getItem("user"));
+
+        if (!userData) {
+            // Seguridad: Si no hay usuario en localStorage, vuelve al login
+            window.location.href = 'index.html';
+            return;
+        }
+
+        // Buscar elementos de nombre en los distintos dashboards y actualizarlos
+        const nameElements = document.querySelectorAll('.profile-name, .welcome-bar h2 span, .profile-name-header');
+        nameElements.forEach(el => {
+            el.textContent = userData.name;
+        });
+        
+        // Actualizar email si existe el elemento
+        const emailElement = document.querySelector('.profile-email');
+        if (emailElement) emailElement.textContent = userData.user;
+    });
+
+    function logout() {
+        localStorage.removeItem("user");
+        window.location.href = 'index.html';
+    }
+</script>
