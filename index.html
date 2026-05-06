@@ -55,44 +55,64 @@
     </footer>
 
     <script>
-        // 1. Base de datos (Requerimiento 1)
-        const users = [
-            {user: "user1@sportclub.cl", password: "1234", role: "user", name: "Carlos Albarado"},
-            {user: "user2@sportclub.cl", password: "1234", role: "user", name: "Juan Pérez"},
-            {user: "coach1@sportclub.cl", password: "1234", role: "coach", name: "Roberto Silva"},
-            {user: "coach2@sportclub.cl", password: "1234", role: "coach", name: "Marta Díaz"},
-            {user: "admin1@sportclub.cl", password: "1234", role: "admin", name: "Admin Maestro"},
-            {user: "admin2@sportclub.cl", password: "1234", role: "admin", name: "Soporte Técnico"}
-        ];
-
-        // Usamos un event listener en lugar de onclick en el HTML para mayor seguridad
-        document.getElementById('btnEntrar').addEventListener('click', function() {
+        document.getElementById('btnEntrar').addEventListener('click', async function() {
             const emailInput = document.getElementById('email').value.trim().toLowerCase();
             const passwordInput = document.getElementById('password').value;
             const errorBox = document.getElementById('mensajeError');
 
-            // 2. Validación (Requerimiento 2)
-            const foundUser = users.find(u => u.user === emailInput && u.password === passwordInput);
+            // 1. Limpiar errores previos
+            errorBox.style.display = 'none';
 
-            if (foundUser) {
-                errorBox.style.display = 'none';
-                
-                // 5. Guardar en localStorage (Requerimiento 5)
-                localStorage.setItem("user", JSON.stringify(foundUser));
-
-                // 3. Redirección (Requerimiento 3)
-                // REVISA QUE TUS ARCHIVOS SE LLAMEN EXACTAMENTE ASÍ:
-                if (foundUser.role === 'admin') {
-                    window.location.href = 'Dashboard-admin.html';
-                } else if (foundUser.role === 'coach') {
-                    window.location.href = 'Dashboard-coach.html';
-                } else {
-                    window.location.href = 'Dashboard-usuario.html';
-                }
-            } else {
-                // 4. Manejo de errores (Requerimiento 4)
-                errorBox.textContent = "Credenciales incorrectas";
+            // 2. Validaciones básicas de FrontEnd (Requisito 6)
+            if (!emailInput || !passwordInput) {
+                errorBox.textContent = "Todos los campos son obligatorios";
                 errorBox.style.display = 'block';
+                return;
+            }
+
+            if (passwordInput.length < 8) {
+                errorBox.textContent = "La contraseña debe tener al menos 8 caracteres";
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            try {
+                // 3. Conexión con el Backend usando fetch (Requisito 1 y 5 de la actividad)
+                const response = await fetch('http://localhost:3000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: emailInput,
+                        password: passwordInput
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.ok) {
+                    // 4. Guardar datos en localStorage (Requisito 2 y 5)
+                    localStorage.setItem("token", result.data.token);
+                    localStorage.setItem("user", JSON.stringify(result.data.user));
+
+                    // 5. Redirección dinámica según el rol (Requisito 3)
+                    const role = result.data.user.role;
+                    if (role === 'admin') {
+                        window.location.href = 'Dashboard-admin.html';
+                    } else if (role === 'coach') {
+                        window.location.href = 'Dashboard-coach.html';
+                    } else {
+                        window.location.href = 'Dashboard-usuario.html';
+                    }
+                } else {
+                    // 6. Manejo de errores del backend (Requisito 4 - NO USAR ALERT)
+                    errorBox.textContent = result.message || "Credenciales incorrectas";
+                    errorBox.style.display = 'block';
+                }
+            } catch (error) {
+                // Manejo de errores de red (Servidor apagado, etc.)
+                errorBox.textContent = "Error de conexión. Verifica que el backend esté encendido.";
+                errorBox.style.display = 'block';
+                console.error("Error en la petición fetch:", error);
             }
         });
     </script>

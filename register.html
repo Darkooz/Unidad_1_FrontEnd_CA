@@ -28,6 +28,16 @@
             font-weight: 400;
             margin-left: 6px;
         }
+
+        /* Estilo para el mensaje de estado */
+        #mensajeStatus {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -35,7 +45,7 @@
     <header>
         <h1>SportClub</h1>
         <nav>
-            <a href="#">Inicio</a>
+            <a href="index.html">Inicio</a>
             <a href="#">Planes</a>
             <a href="#">Contacto</a>
         </nav>
@@ -51,9 +61,8 @@
             <h2>Crear Cuenta</h2>
             <p class="card-desc">Únete a la comunidad SportClub y empieza a gestionar tu entrenamiento.</p>
  
-            <form action="#">
+            <form id="registerForm" onsubmit="return false;">
  
-                <!-- CAMPOS OBLIGATORIOS -->
                 <p class="section-label">Datos de acceso</p>
  
                 <div class="input-group">
@@ -68,7 +77,6 @@
  
                 <div class="divider"></div>
  
-                <!-- CAMPOS OPCIONALES -->
                 <p class="section-label">Perfil personal <span class="optional-tag">(opcional)</span></p>
  
                 <div class="input-group">
@@ -92,7 +100,7 @@
                         <option value="" disabled selected>Selecciona un deporte</option>
                         <option value="futbol">Fútbol</option>
                         <option value="natacion">Natación</option>
-                        <option value="atletismo">Atletismo</option>
+                        <option value="atletismo">Atleismo</option>
                         <option value="ciclismo">Ciclismo</option>
                         <option value="artes_marciales">Artes Marciales</option>
                         <option value="gym">Gimnasio / Musculación</option>
@@ -114,8 +122,10 @@
                         <option value="avanzado">Avanzado</option>
                     </select>
                 </div>
+
+                <div id="mensajeStatus"></div>
  
-                <button type="submit" class="btn">REGISTRARSE</button>
+                <button type="submit" class="btn" id="btnRegistrar">REGISTRARSE</button>
  
             </form>
  
@@ -129,7 +139,71 @@
     <footer>
         <p>© 2026 SportClub Chile — Sistema de Gestión de Usuarios Elite.</p>
     </footer>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault(); // Evita que el formulario se envíe por defecto
+            
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const nombre = document.getElementById('nombre').value.trim();
+            const statusBox = document.getElementById('mensajeStatus');
+
+            // Limpiar mensaje previo
+            statusBox.style.display = 'none';
+            statusBox.style.backgroundColor = '#ffeaea';
+            statusBox.style.color = '#d63031';
+            statusBox.style.border = '1px solid #d63031';
+
+            // Validaciones mínimas
+            if (!email || !password) {
+                statusBox.textContent = "Email y contraseña son obligatorios";
+                statusBox.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 8) {
+                statusBox.textContent = "La contraseña debe tener al menos 8 caracteres";
+                statusBox.style.display = 'block';
+                return;
+            }
+
+            try {
+                // Petición a la API
+                const response = await fetch('http://localhost:3000/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        full_name: nombre || "Nuevo Socio", // Si no pone nombre, enviamos uno genérico
+                        email: email,
+                        password: password,
+                        role: "user" // Rol por defecto
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.ok) {
+                    // Éxito
+                    statusBox.style.backgroundColor = '#eaffea';
+                    statusBox.style.color = '#27ae60';
+                    statusBox.style.border = '1px solid #27ae60';
+                    statusBox.textContent = "¡Cuenta creada! Redirigiendo al login...";
+                    statusBox.style.display = 'block';
+
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                } else {
+                    statusBox.textContent = result.message || "Error al registrar";
+                    statusBox.style.display = 'block';
+                }
+            } catch (error) {
+                statusBox.textContent = "Error de conexión. ¿Está encendido el backend?";
+                statusBox.style.display = 'block';
+            }
+        });
+    </script>
  
 </body>
 </html>
- 
