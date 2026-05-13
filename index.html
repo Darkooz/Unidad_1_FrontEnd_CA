@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SportClub | Acceso Elite</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
  
@@ -21,7 +21,7 @@
     <main>
         <section class="card">
             <div class="logo-container">
-                <img src="logo_empresa_letra_v1.png" alt="SportClub Logo">
+                <img src="assets/logo_empresa_letra_v1.png" alt="SportClub Logo">
             </div>
  
             <h2>Acceso Socios</h2>
@@ -54,67 +54,6 @@
         <p>© 2026 SportClub Chile.</p>
     </footer>
 
-    <script>
-        document.getElementById('btnEntrar').addEventListener('click', async function() {
-            const emailInput = document.getElementById('email').value.trim().toLowerCase();
-            const passwordInput = document.getElementById('password').value;
-            const errorBox = document.getElementById('mensajeError');
-
-            // 1. Limpiar errores previos
-            errorBox.style.display = 'none';
-
-            // 2. Validaciones básicas de FrontEnd (Requisito 6)
-            if (!emailInput || !passwordInput) {
-                errorBox.textContent = "Todos los campos son obligatorios";
-                errorBox.style.display = 'block';
-                return;
-            }
-
-            if (passwordInput.length < 8) {
-                errorBox.textContent = "La contraseña debe tener al menos 8 caracteres";
-                errorBox.style.display = 'block';
-                return;
-            }
-
-            try {
-                // 3. Conexión con el Backend usando fetch (Requisito 1 y 5 de la actividad)
-                const response = await fetch('http://localhost:3000/api/auth/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: emailInput,
-                        password: passwordInput
-                    })
-                });
-
-                const result = await response.json();
-
-                if (result.ok) {
-                    // 4. Guardar datos en localStorage (Requisito 2 y 5)
-                    localStorage.setItem("token", result.data.token);
-                    localStorage.setItem("user", JSON.stringify(result.data.user));
-
-                    // 5. Redirección dinámica según el rol (Requisito 3)
-                    const role = result.data.user.role;
-                    if (role === 'admin') {
-                        window.location.href = 'Dashboard-admin.html';
-                    } else if (role === 'coach') {
-                        window.location.href = 'Dashboard-coach.html';
-                    } else {
-                        window.location.href = 'Dashboard-usuario.html';
-                    }
-                } else {
-                    // 6. Manejo de errores del backend (Requisito 4 - NO USAR ALERT)
-                    errorBox.textContent = result.message || "Credenciales incorrectas";
-                    errorBox.style.display = 'block';
-                }
-            } catch (error) {
-                // Manejo de errores de red (Servidor apagado, etc.)
-                errorBox.textContent = "Error de conexión. Verifica que el backend esté encendido.";
-                errorBox.style.display = 'block';
-                console.error("Error en la petición fetch:", error);
-            }
-        });
-    </script>
+    <script src="js/login.js"></script>
 </body>
 </html>
