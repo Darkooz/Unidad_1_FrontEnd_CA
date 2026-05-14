@@ -73,54 +73,43 @@
 </nav>
 
 <main>
-    <div class="welcome-bar">
-        <h2>Bienvenido, Coach <span>Roberto Silva</span> 📋</h2>
-        <span class="badge" style="background:#e9f7ef; color:#28a745; border-color:#c3e6cb;">Entrenador Senior</span>
-    </div>
-
-    <div class="dashboard-grid">
-        <div class="card profile-card">
-            <p class="card-title">Mi Perfil</p>
-            <div class="profile-avatar" style="background: linear-gradient(135deg, #28a745, #71d08d);">👨‍🏫</div>
-            <div class="profile-name">Roberto Silva</div>
-            <div class="profile-email">roberto.coach@sportclub.cl</div>
-            <div class="profile-info-row"><span class="info-label">Especialidad</span><span class="info-val">CrossFit / HIIT</span></div>
-            <div class="profile-info-row"><span class="info-label">Alumnos asignados</span><span class="info-val">24</span></div>
+<div class="card" style="margin-top: 2rem;">
+    <p class="card-title">Mi Perfil de Usuario</p>
+    
+    <form id="profileForm" style="display: grid; gap: 1rem; max-width: 500px;">
+        <div>
+            <label style="display:block; font-size: 0.8rem; color: var(--muted);">Nombre Completo</label>
+            <input type="text" id="edit-name" style="width:100%; padding: 8px; border: 1px solid var(--border); border-radius: 8px;">
+        </div>
+        
+        <div>
+            <label style="display:block; font-size: 0.8rem; color: var(--muted);">Correo Electrónico (No editable)</label>
+            <input type="email" id="edit-email" disabled style="width:100%; padding: 8px; background: #f9f9f9; border: 1px solid var(--border); border-radius: 8px;">
         </div>
 
-        <div class="center-col">
-            <div class="card">
-                <p class="card-title">Mis Alumnos (Seguimiento)</p>
-                <table class="clases-grid-table">
-                    <thead>
-                        <tr>
-                            <th>Alumno</th>
-                            <th>Última Clase</th>
-                            <th>Asistencia</th>
-                            <th>Acción</th>
-                        </tr>
-                    </thead>
-                    <button class="btn-header btn-logout" onclick="logout()">Cerrar Sesión</button>
-                    <tbody>
-                        <tr><td><strong>Carlos Albarado</strong></td><td>Ayer</td><td>95%</td><td><button class="btn-sm" style="background:var(--accent)">Ver Ficha</button></td></tr>
-                        <tr><td><strong>Ana López</strong></td><td>Hoy</td><td>88%</td><td><button class="btn-sm" style="background:var(--accent)">Ver Ficha</button></td></tr>
-                    </tbody>
-                </table>
-            </div>
+        <div>
+            <label style="display:block; font-size: 0.8rem; color: var(--muted);">Fecha de Nacimiento</label>
+            <input type="date" id="edit-birthdate" style="width:100%; padding: 8px; border: 1px solid var(--border); border-radius: 8px;">
         </div>
 
-        <div class="card">
-            <p class="card-title">Clases de Hoy</p>
-            <div class="reservas-list">
-                <div class="reserva-item" style="border-left-color: var(--accent);">
-                    <div class="reserva-info">
-                        <div class="reserva-name">CrossFit Grupal</div>
-                        <div class="reserva-time">18:00 - Sala 1</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+        <button type="submit" style="background: var(--primary); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer;">
+            Actualizar Datos
+        </button>
+    </form>
+
+    <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border);">
+
+    <form id="passwordForm" style="display: grid; gap: 1rem; max-width: 500px;">
+        <p class="card-title" style="font-size: 0.7rem;">Seguridad de la Cuenta</p>
+        <input type="password" id="current-pass" placeholder="Contraseña Actual" style="width:100%; padding: 8px; border: 1px solid var(--border); border-radius: 8px;">
+        <input type="password" id="new-pass" placeholder="Nueva Contraseña (mín. 8 caracteres)" style="width:100%; padding: 8px; border: 1px solid var(--border); border-radius: 8px;">
+        <input type="password" id="confirm-pass" placeholder="Confirmar Nueva Contraseña" style="width:100%; padding: 8px; border: 1px solid var(--border); border-radius: 8px;">
+        
+        <button type="submit" style="background: var(--accent); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer;">
+            Cambiar Contraseña
+        </button>
+    </form>
+</div>
 </main>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
